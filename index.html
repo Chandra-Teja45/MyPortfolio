@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandra Teja Eligeti — TIBCO Integration Developer</title>
+  <meta name="description" content="Senior TIBCO Integration Developer at HCLTech — Hyderabad. Expert in BW6, BWCE, event-driven architecture, and AI-powered integration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== DESIGN TOKENS ===================== */
+    :root {
+      --navy:    #0E1A2B;
+      --muted:   #485474;
+      --teal:    #0EA5E9;
+      --violet:  #7C3AED;
+      --off-white: #F0F4FA;
+      --white:   #FFFFFF;
+      --border:  #DDE4F0;
+      --card-shadow: 0 2px 16px rgba(14,26,43,0.07);
+      --card-shadow-hover: 0 8px 32px rgba(14,26,43,0.13);
+      --grad: linear-gradient(110deg, var(--teal), var(--violet));
+      --grad-text: linear-gradient(110deg, #0EA5E9, #7C3AED);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ===================== TYPOGRAPHY ===================== */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .grad-text {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+
+    /* ===================== LAYOUT ===================== */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-top: 10px; }
+
+    /* ===================== CARDS ===================== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-3px); }
+
+    /* ===================== BUTTONS ===================== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 50px;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--grad); color: white;
+      box-shadow: 0 4px 18px rgba(14,165,233,0.3);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 24px rgba(14,165,233,0.45); transform: translateY(-1px); }
+    .btn-secondary {
+      background: white; color: var(--navy);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+
+    /* ===================== CHIPS ===================== */
+    .chip {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      padding: 4px 12px; border-radius: 50px;
+      background: var(--off-white); color: var(--muted);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--teal); color: var(--teal); background: rgba(14,165,233,0.06); }
+
+    /* ===================== SCROLL REVEAL ===================== */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ===================== NAV ===================== */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 14px 0;
+      transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+    }
+    #nav.scrolled {
+      background: rgba(240,244,250,0.85);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-brand {
+      font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .monogram {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--grad); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 700; font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
+      color: var(--muted); padding: 8px 14px; border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); background: rgba(14,26,43,0.05); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; padding: 8px;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    .hamburger:hover { background: rgba(14,26,43,0.06); }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; top: 66px;
+      background: var(--white); z-index: 99; padding: 24px;
+      flex-direction: column; gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 600;
+      color: var(--navy); padding: 14px 16px; border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .mobile-menu a:hover { background: var(--off-white); }
+
+    @media (max-width: 840px) {
+      .nav-links, .nav-cta .btn-primary { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 0 80px; position: relative; overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+    }
+    .hero-radial {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 75% 50%, rgba(124,58,237,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 25% 50%, rgba(14,165,233,0.07) 0%, transparent 70%);
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 420px; gap: 64px;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .hero-text .eyebrow { margin-bottom: 18px; }
+    .hero-name {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.05; margin-bottom: 20px;
+    }
+    .hero-tagline {
+      font-size: 1.15rem; color: var(--muted); margin-bottom: 14px; max-width: 520px;
+    }
+    .rotating-word-wrap {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 32px; min-height: 2.2rem;
+    }
+    .rotating-label {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+    }
+    #rotating-word {
+      font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600;
+      padding: 4px 14px; border-radius: 50px;
+      background: rgba(14,165,233,0.08); color: var(--teal);
+      border: 1px solid rgba(14,165,233,0.25);
+      transition: opacity 0.3s;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+    .hero-socials { display: flex; gap: 12px; }
+    .social-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: white; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); box-shadow: var(--card-shadow);
+      transition: all 0.2s;
+    }
+    .social-icon:hover { color: var(--teal); border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+    .social-icon svg { width: 18px; height: 18px; }
+
+    /* Avatar */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .avatar-wrap {
+      position: relative; width: 320px; height: 320px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-ring {
+      position: absolute; inset: -6px; border-radius: 50%;
+      background: conic-gradient(var(--teal), var(--violet), var(--teal));
+      animation: spin-ring 8s linear infinite;
+    }
+    @keyframes spin-ring {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .avatar-ring-mask {
+      position: absolute; inset: 4px; border-radius: 50%;
+      background: var(--off-white);
+    }
+    .avatar-img {
+      position: relative; z-index: 2;
+      width: 270px; height: 270px; border-radius: 50%;
+      overflow: hidden; border: 3px solid white;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+    .avatar-img img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-fallback {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #e0e7f4, #c8d4e8);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-fallback svg { width: 110px; height: 110px; color: #9aabca; }
+    .avatar-glow {
+      position: absolute; inset: -24px; border-radius: 50%; z-index: 0;
+      background: radial-gradient(circle, rgba(14,165,233,0.18) 0%, transparent 70%);
+    }
+    .orbit-ring {
+      position: absolute; inset: -44px; border-radius: 50%; z-index: 1;
+      border: 1.5px dashed rgba(124,58,237,0.25);
+    }
+    .orbit-dot {
+      position: absolute; top: 50%; left: 50%;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--grad); margin: -5px;
+      transform-origin: 0 0;
+    }
+    #dot1 { animation: orbit1 6s linear infinite; }
+    #dot2 { animation: orbit2 6s linear infinite; }
+    @keyframes orbit1 {
+      from { transform: rotate(0deg) translateX(208px); }
+      to   { transform: rotate(360deg) translateX(208px); }
+    }
+    @keyframes orbit2 {
+      from { transform: rotate(180deg) translateX(208px); }
+      to   { transform: rotate(540deg) translateX(208px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-ring, #dot1, #dot2 { animation: none; }
+    }
+    @media (max-width: 840px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { order: -1; }
+      .avatar-wrap { width: 240px; height: 240px; }
+      .avatar-img { width: 200px; height: 200px; }
+    }
+
+    /* ===================== ABOUT ===================== */
+    #about { background: white; }
+    .about-grid { display: grid; grid-template-columns: 1fr 320px; gap: 64px; align-items: start; }
+    .about-text p { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; line-height: 1.75; }
+    .about-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .currently-card {
+      padding: 28px; border-radius: var(--radius);
+      background: var(--off-white); border: 1px solid var(--border);
+      position: sticky; top: 90px;
+    }
+    .currently-card .eyebrow { margin-bottom: 14px; }
+    .currently-card h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .currently-card p { font-size: 0.9rem; color: var(--muted); }
+    .currently-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 14px; font-family: var(--font-mono);
+      font-size: 0.72rem; color: #059669;
+      background: rgba(5,150,105,0.08); border: 1px solid rgba(5,150,105,0.2);
+      padding: 4px 12px; border-radius: 50px;
+    }
+    .currently-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #059669; }
+    @media (max-width: 840px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .currently-card { position: static; }
+    }
+
+    /* ===================== SKILLS ===================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .skill-card { padding: 28px; }
+    .skill-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--off-white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 16px;
+    }
+    .skill-card h4 { font-size: 0.95rem; margin-bottom: 6px; }
+    .skill-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (max-width: 1000px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+
+    /* ===================== EXPERIENCE ===================== */
+    #experience { background: white; }
+    .exp-card { padding: 40px; }
+    .exp-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 32px;
+    }
+    .exp-title h3 { font-size: 1.55rem; margin-bottom: 6px; }
+    .exp-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .exp-badge {
+      font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 12px;
+      border-radius: 50px; background: rgba(14,165,233,0.08);
+      color: var(--teal); border: 1px solid rgba(14,165,233,0.2);
+    }
+    .exp-duration {
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;
+      color: var(--violet); white-space: nowrap; padding-top: 4px;
+    }
+    .exp-responsibilities {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .resp-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .resp-item::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--grad); flex-shrink: 0; margin-top: 8px;
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+    }
+    @media (max-width: 720px) {
+      .exp-responsibilities { grid-template-columns: 1fr; }
+      .exp-card { padding: 24px; }
+    }
+
+    /* ===================== PROJECTS ===================== */
+    .projects-grid { display: flex; flex-direction: column; gap: 40px; }
+    .project-card { padding: 40px; }
+    .project-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+    .project-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .project-num {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 50px;
+      background: var(--grad); color: white;
+    }
+    .project-card h3 { font-size: 1.4rem; margin-bottom: 16px; }
+    .project-overview { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+    .panel-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .panel-box { background: var(--off-white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px; }
+    .panel-box p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .impact-tiles { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .impact-tile {
+      flex: 1; min-width: 120px;
+      background: var(--off-white); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px;
+      text-align: center;
+    }
+    .impact-tile .tile-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .impact-tile .tile-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+
+    /* Workflow Pipeline */
+    .pipeline-wrap { margin-top: 8px; }
+    .pipeline-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .pipeline-header span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .pipeline-ctrl {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--off-white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; color: var(--navy);
+    }
+    .pipeline-ctrl:hover { border-color: var(--teal); color: var(--teal); }
+    .pipeline-steps {
+      display: flex; align-items: center; gap: 0;
+      overflow-x: auto; padding-bottom: 8px;
+    }
+    .pipeline-step {
+      flex-shrink: 0; position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      cursor: pointer;
+    }
+    .step-node {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: white; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+      color: var(--muted); position: relative; z-index: 1;
+      transition: all 0.3s;
+    }
+    .pipeline-step.active .step-node {
+      border-color: var(--teal); color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(14,165,233,0.15);
+    }
+    .pipeline-step.done .step-node {
+      background: var(--grad); border-color: transparent;
+      color: white; font-size: 1rem;
+    }
+    .step-label {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--muted); text-align: center; width: 80px; line-height: 1.3;
+    }
+    .pipeline-step.active .step-label { color: var(--teal); }
+    .pipeline-connector {
+      flex-shrink: 0; width: 32px; height: 3px;
+      background: var(--border); position: relative; overflow: hidden;
+      border-radius: 2px; margin-top: -28px;
+    }
+    .pipeline-connector .progress-fill {
+      position: absolute; inset-y: 0; left: 0; width: 0%;
+      background: var(--grad); transition: width 0.5s ease;
+    }
+    .pipeline-packet {
+      position: absolute; top: -3px; width: 9px; height: 9px;
+      border-radius: 50%; background: var(--violet);
+      box-shadow: 0 0 6px rgba(124,58,237,0.6);
+      transition: left 0.5s ease;
+    }
+    .step-detail-panel {
+      margin-top: 20px; padding: 20px; border-radius: var(--radius-sm);
+      background: var(--off-white); border: 1px solid var(--border);
+      min-height: 80px;
+    }
+    .step-detail-panel .sdp-tool {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--violet); margin-bottom: 6px;
+    }
+    .step-detail-panel p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Contributions list */
+    .contributions-list { list-style: none; margin: 0 0 20px; }
+    .contributions-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; color: var(--muted); padding: 8px 0;
+      border-bottom: 1px solid var(--off-white);
+    }
+    .contributions-list li::before {
+      content: '→'; color: var(--teal); font-family: var(--font-mono);
+      font-weight: 600; flex-shrink: 0;
+    }
+
+    @media (max-width: 760px) {
+      .project-top { grid-template-columns: 1fr; }
+      .project-card { padding: 24px; }
+    }
+
+    /* ===================== CERTIFICATIONS ===================== */
+    #certifications { background: white; }
+    .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cert-card { padding: 32px; text-align: center; }
+    .cert-badge-icon {
+      width: 72px; height: 72px; border-radius: 16px;
+      background: var(--off-white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 18px;
+    }
+    .cert-card h4 { font-size: 0.95rem; margin-bottom: 8px; }
+    .cert-card p { font-size: 0.85rem; color: var(--muted); }
+    @media (max-width: 720px) { .certs-grid { grid-template-columns: 1fr; } }
+
+    /* ===================== EDUCATION ===================== */
+    .edu-card { padding: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+    .edu-info h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .edu-info p { color: var(--muted); font-size: 0.95rem; }
+    .edu-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+    .edu-stat { text-align: center; }
+    .edu-stat .stat-val { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; }
+    .edu-stat .stat-val.grad-text { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .edu-stat .stat-key { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ===================== ACHIEVEMENTS ===================== */
+    #achievements { background: white; }
+    .achievements-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+    .ach-card {
+      padding: 28px 20px; text-align: center;
+      border-radius: var(--radius); background: var(--off-white);
+      border: 1px solid var(--border);
+    }
+    .ach-card .ach-num {
+      font-family: var(--font-display); font-weight: 700; font-size: 2.4rem;
+      background: var(--grad-text); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1;
+    }
+    .ach-card .ach-label { font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+    @media (max-width: 900px) { .achievements-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .achievements-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ===================== CONTACT ===================== */
+    .contact-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    .contact-subtext { color: var(--muted); font-size: 1.05rem; margin: 16px 0 40px; }
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .contact-card {
+      padding: 28px 20px; text-align: center;
+      border-radius: var(--radius); background: white;
+      border: 1px solid var(--border); box-shadow: var(--card-shadow);
+      transition: all 0.25s; display: block;
+    }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: var(--teal); }
+    .contact-card .cc-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .contact-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .contact-card p { font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+    @media (max-width: 580px) { .contact-cards { grid-template-columns: 1fr; } }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      padding: 28px 0; border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+    footer strong { color: var(--teal); }
+
+    /* ===================== FOCUS ===================== */
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-brand">
+      <div class="monogram">CT</div>
+      <span>Chandra Teja</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="Chandra Teja Tibco.pdf" download class="btn btn-primary" style="font-size:0.85rem;padding:10px 18px;">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download CV
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#certifications" onclick="closeMobile()">Certifications</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="assets/Chandra_Teja_Eligeti_Resume.pdf" download class="btn btn-primary" style="margin-top:8px;">Download CV</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-radial"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow reveal">TIBCO Integration Developer · HCLTech · Hyderabad</div>
+      <h1 class="hero-name reveal" style="transition-delay:0.1s">
+        Chandra Teja<br><span class="grad-text">Eligeti</span>
+      </h1>
+      <p class="hero-tagline reveal" style="transition-delay:0.2s">
+        Scalable enterprise integrations, event-driven architectures, and AI-powered automation.
+      </p>
+      <div class="rotating-word-wrap reveal" style="transition-delay:0.25s">
+        <span class="rotating-label">Currently working with</span>
+        <span id="rotating-word">TIBCO BW6</span>
+      </div>
+      <div class="hero-ctas reveal" style="transition-delay:0.3s">
+        <a href="Chandra Teja Tibco.pdf" download class="btn btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download Resume
+        </a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      </div>
+      <div class="hero-socials reveal" style="transition-delay:0.35s">
+        <a href="mailto:your@email.com" class="social-icon" aria-label="Email">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://github.com/your-username" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="transition-delay:0.15s">
+      <div class="avatar-wrap">
+        <div class="avatar-glow"></div>
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring-mask"></div>
+        <div class="orbit-ring">
+          <div class="orbit-dot" id="dot1"></div>
+          <div class="orbit-dot" id="dot2"></div>
+        </div>
+        <div class="avatar-img">
+          <img src="profile.png" alt="Chandra Teja Eligeti"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="avatar-fallback" style="display:none">
+            <svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Who I Am</div>
+      <h2>Building the Integrations<br>That <span class="grad-text">Move Enterprises</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a TIBCO Certified Integration Developer with 2.6 years of hands-on enterprise experience at HCLTech. My daily work centers on designing, building, and optimizing integration flows that connect critical business systems — from legacy middleware to cloud-native platforms — using TIBCO BusinessWorks 6 and BWCE.
+        </p>
+        <p>
+          Across that time, I've built robust messaging backbones on TIBCO EMS, Apache Kafka, Google Pub/Sub, and IBM MQ; delivered REST and SOAP service layers with full XSD/XSLT transformation pipelines; and led containerized GCP deployments as part of cloud-native migration initiatives. I've worked closely with cross-functional architecture teams on the Ulta Beauty integration program at HCLTech.
+        </p>
+        <p>
+          Increasingly, I'm bringing AI into the integration lifecycle — using Gemini CLI and MCP to automate TIBCO code review, accelerate development workflows, and turn tedious manual processes into intelligent, repeatable systems. I hold the TIBCO BusinessWorks 6 certification and the AWS Cloud Practitioner certification to back it up.
+        </p>
+        <div class="about-chips">
+          <span class="chip">Enterprise Application Integration</span>
+          <span class="chip">Event-Driven Architecture</span>
+          <span class="chip">API Development</span>
+          <span class="chip">Cloud-Native Deployments</span>
+          <span class="chip">Middleware Solutions</span>
+          <span class="chip">CI/CD Automation</span>
+          <span class="chip">AI-Assisted Development</span>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="currently-card">
+          <div class="eyebrow">Currently</div>
+          <h4>TIBCO Developer</h4>
+          <p>HCLTech · Hyderabad, India</p>
+          <p style="margin-top:8px;font-size:0.88rem;color:var(--muted);">Primary focus: BW6 / BWCE integration apps, cloud-native GCP deployments, AI-powered tooling.</p>
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">TIBCO BW6</span>
+            <span class="chip">BWCE</span>
+            <span class="chip">GCP</span>
+            <span class="chip">Gemini CLI</span>
+          </div>
+          <div class="currently-badge">Available for opportunities</div>
+          <div style="margin-top:12px;">
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);">2.6 yrs · TIBCO + AWS Certified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SKILLS ==================== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Technical Stack</div>
+      <h2>Skills &amp; <span class="grad-text">Technologies</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="card skill-card reveal">
+        <div class="skill-icon">⚡</div>
+        <h4>TIBCO Technologies</h4>
+        <div class="skill-count">4 tools</div>
+        <div class="skill-tags">
+          <span class="chip">BW6</span><span class="chip">BWCE</span>
+          <span class="chip">EMS</span><span class="chip">TIBCO Cloud</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.05s">
+        <div class="skill-icon">🔗</div>
+        <h4>Integration &amp; APIs</h4>
+        <div class="skill-count">3 services</div>
+        <div class="skill-tags">
+          <span class="chip">REST APIs</span><span class="chip">SOAP</span>
+          <span class="chip">EAI Patterns</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.1s">
+        <div class="skill-icon">📨</div>
+        <h4>Messaging</h4>
+        <div class="skill-count">5 brokers</div>
+        <div class="skill-tags">
+          <span class="chip">JMS</span><span class="chip">TIBCO EMS</span>
+          <span class="chip">Kafka</span><span class="chip">Google Pub/Sub</span>
+          <span class="chip">IBM MQ</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.05s">
+        <div class="skill-icon">🔌</div>
+        <h4>Enterprise Connectors</h4>
+        <div class="skill-count">5 systems</div>
+        <div class="skill-tags">
+          <span class="chip">SFTP</span><span class="chip">SAP</span>
+          <span class="chip">HTTP/HTTPS</span><span class="chip">JMS</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.1s">
+        <div class="skill-icon">☕</div>
+        <h4>Programming</h4>
+        <div class="skill-count">3 languages</div>
+        <div class="skill-tags">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span>
+          <span class="chip">Hibernate</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.15s">
+        <div class="skill-icon">🛠️</div>
+        <h4>DevOps</h4>
+        <div class="skill-count">6 tools</div>
+        <div class="skill-tags">
+          <span class="chip">Jenkins</span><span class="chip">Harness</span>
+          <span class="chip">Maven</span><span class="chip">Git</span>
+          <span class="chip">GitHub Actions</span><span class="chip">Docker</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal">
+        <div class="skill-icon">☁️</div>
+        <h4>Cloud Platforms</h4>
+        <div class="skill-count">2 platforms</div>
+        <div class="skill-tags">
+          <span class="chip">GCP</span><span class="chip">AWS</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.05s">
+        <div class="skill-icon">🗄️</div>
+        <h4>Databases</h4>
+        <div class="skill-count">2 systems</div>
+        <div class="skill-tags">
+          <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+        </div>
+      </div>
+      <div class="card skill-card reveal" style="transition-delay:0.1s">
+        <div class="skill-icon">🔄</div>
+        <h4>Data Transformation</h4>
+        <div class="skill-count">4 formats</div>
+        <div class="skill-tags">
+          <span class="chip">XML</span><span class="chip">XSD</span>
+          <span class="chip">XSLT</span><span class="chip">JSON</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Work History</div>
+      <h2>Professional <span class="grad-text">Experience</span></h2>
+    </div>
+    <div class="card exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-title">
+          <h3>TIBCO Integration Developer</h3>
+          <div style="color:var(--muted);font-size:0.95rem;margin-top:4px;">HCLTech · <span style="font-family:var(--font-mono);font-size:0.85rem;">Client: Ulta Beauty</span></div>
+          <div class="exp-meta">
+            <span class="exp-badge">BW6 / BWCE</span>
+            <span class="exp-badge">GCP</span>
+            <span class="exp-badge">Event-Driven</span>
+            <span class="exp-badge">AI Tooling</span>
+            <span class="exp-badge">Hyderabad, India</span>
+          </div>
+        </div>
+        <div class="exp-duration">2.6 yrs · 2022 → Present</div>
+      </div>
+      <div class="exp-responsibilities">
+        <div class="resp-item">Design and develop BW6/BWCE integration applications handling high-throughput enterprise data flows</div>
+        <div class="resp-item">Implement JMS messaging architectures using TIBCO EMS for reliable async communication</div>
+        <div class="resp-item">Build and maintain REST and SOAP service layers with full XSD/XSLT transformation pipelines</div>
+        <div class="resp-item">Lead BW6-to-BWCE migration initiatives enabling containerized, cloud-native deployments</div>
+        <div class="resp-item">Deploy and manage containerized integration workloads on Google Cloud Platform (GCP)</div>
+        <div class="resp-item">Integrate enterprise messaging with Google Pub/Sub, Apache Kafka, and IBM MQ</div>
+        <div class="resp-item">Develop SAP and SFTP connector integrations for supply chain and file-transfer workflows</div>
+        <div class="resp-item">Provide L3 production support, incident triage, and root-cause analysis for integration platform</div>
+        <div class="resp-item">Contribute to cross-functional architecture reviews for cloud-native integration patterns</div>
+        <div class="resp-item">Build AI-powered tooling (Gemini CLI + MCP) to automate TIBCO code review and accelerate development</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJECTS ==================== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Featured Work</div>
+      <h2>AI-Powered <span class="grad-text">Projects</span></h2>
+    </div>
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <div class="card project-card reveal">
+        <div class="project-top">
+          <div>
+            <div class="project-eyebrow">
+              <span class="project-num">01</span>
+              <span class="eyebrow">AI Automation</span>
+            </div>
+            <h3>AI-Powered Automated TIBCO Code Review Assistant</h3>
+            <p class="project-overview">
+              An end-to-end AI workflow that automatically reviews TIBCO BW6/BWCE code against a curated checklist, generates a structured findings report, and uploads it directly to Jira — triggered by a single slash command. Eliminates hours of manual review while enforcing consistent governance standards across every PR.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <div class="panel-label">Problem</div>
+              <div class="panel-box">
+                <p>Manual TIBCO code reviews were time-consuming, inconsistently applied, and created bottlenecks in the delivery pipeline with no structured audit trail.</p>
+              </div>
+            </div>
+            <div>
+              <div class="panel-label">Solution</div>
+              <div class="panel-box">
+                <p>A Gemini CLI + MCP pipeline that fetches code from Bitbucket, runs it against a TOML checklist, generates a findings report, and posts it to Jira automatically.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-tiles">
+          <div class="impact-tile"><div class="tile-icon">⬇️</div><div class="tile-label">Manual Effort Reduced</div></div>
+          <div class="impact-tile"><div class="tile-icon">✅</div><div class="tile-label">Review Consistency</div></div>
+          <div class="impact-tile"><div class="tile-icon">🚀</div><div class="tile-label">Velocity Increased</div></div>
+          <div class="impact-tile"><div class="tile-icon">📋</div><div class="tile-label">Governance Enforced</div></div>
+        </div>
+
+        <div class="project-tags">
+          <span class="chip">Gemini CLI</span><span class="chip">MCP</span>
+          <span class="chip">Bitbucket</span><span class="chip">Jira</span>
+          <span class="chip">TOML</span><span class="chip">Git</span>
+          <span class="chip">BW6</span><span class="chip">BWCE</span>
+        </div>
+
+        <!-- LIVE WORKFLOW PIPELINE -->
+        <div class="pipeline-wrap" id="pipeline-wrap">
+          <div class="pipeline-header">
+            <span class="eyebrow">Live Workflow Pipeline</span>
+            <button class="pipeline-ctrl" id="pipeline-ctrl" aria-label="Play/Pause pipeline">
+              <svg id="play-icon" width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+              <svg id="pause-icon" width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+          </div>
+          <div class="pipeline-steps" id="pipeline-steps">
+            <!-- Steps injected by JS -->
+          </div>
+          <div class="step-detail-panel" id="sdp">
+            <div class="sdp-tool" id="sdp-tool">TOOL: —</div>
+            <p id="sdp-desc">Click Play to start the pipeline, or tap any step to inspect it.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="card project-card reveal" style="transition-delay:0.1s">
+        <div class="project-top">
+          <div>
+            <div class="project-eyebrow">
+              <span class="project-num">02</span>
+              <span class="eyebrow">AI Development</span>
+            </div>
+            <h3>AI-Assisted TIBCO 6.12 Development with Gemini CLI &amp; MCP</h3>
+            <p class="project-overview">
+              A proof-of-concept (POC) demonstrating that Gemini CLI and MCP can meaningfully accelerate TIBCO BW 6.12 development — from project scaffolding to REST/SOAP service generation. Moves from idea to working integration in a fraction of the time, with AI doing the boilerplate so developers can focus on logic.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <div class="panel-label">Approach</div>
+              <div class="panel-box">
+                <p>Used Gemini CLI as an AI co-pilot alongside MCP server integration with Bitbucket and Atlassian. Structured prompts drive project creation, module scaffolding, and API generation within TIBCO BW 6.12.</p>
+              </div>
+            </div>
+            <div>
+              <div class="panel-label">Outcome</div>
+              <div class="panel-box">
+                <p>Validated practical AI adoption in enterprise integration. Demonstrated measurable productivity gains and provided a repeatable pattern for AI-assisted TIBCO development at team scale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-tiles">
+          <div class="impact-tile"><div class="tile-icon">⚡</div><div class="tile-label">Faster Project Creation</div></div>
+          <div class="impact-tile"><div class="tile-icon">📈</div><div class="tile-label">Dev Productivity Up</div></div>
+          <div class="impact-tile"><div class="tile-icon">🤖</div><div class="tile-label">Practical AI Adoption</div></div>
+          <div class="impact-tile"><div class="tile-icon">🧪</div><div class="tile-label">Proven POC</div></div>
+        </div>
+
+        <div class="project-tags">
+          <span class="chip">TIBCO BW 6.12</span><span class="chip">Gemini CLI</span>
+          <span class="chip">MCP</span><span class="chip">Bitbucket</span>
+          <span class="chip">Atlassian</span><span class="chip">Git</span>
+          <span class="chip">REST</span><span class="chip">SOAP</span>
+        </div>
+
+        <div>
+          <div class="panel-label" style="margin-bottom:12px;">Key Contributions</div>
+          <ul class="contributions-list">
+            <li>Configured Gemini CLI as an AI co-pilot for TIBCO BW 6.12 project scaffolding</li>
+            <li>Integrated MCP servers for Bitbucket and Atlassian, enabling AI to interact with version control and issue tracking</li>
+            <li>Designed prompt templates for generating REST and SOAP service modules within BW workflows</li>
+            <li>Documented the POC methodology for adoption across the broader integration team</li>
+            <li>Demonstrated measurable time reduction in project initialization and boilerplate generation</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CERTIFICATIONS ==================== -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Credentials</div>
+      <h2>Certifications &amp; <span class="grad-text">Badges</span></h2>
+    </div>
+    <div class="certs-grid">
+      <div class="card cert-card reveal">
+        <div class="cert-badge-icon">☁️</div>
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <p>Amazon Web Services</p>
+        <div style="margin-top:14px;"><span class="chip">Cloud Foundations</span></div>
+      </div>
+      <div class="card cert-card reveal" style="transition-delay:0.08s">
+        <div class="cert-badge-icon">⚡</div>
+        <h4>TIBCO BusinessWorks 6 Certified</h4>
+        <p>TIBCO Software</p>
+        <div style="margin-top:14px;"><span class="chip">BW6 · Enterprise Integration</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EDUCATION ==================== -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Academic Background</div>
+      <h2><span class="grad-text">Education</span></h2>
+    </div>
+    <div class="card edu-card reveal">
+      <div class="edu-info">
+        <div class="eyebrow" style="margin-bottom:10px;">B.Tech · Computer Science</div>
+        <h3>Malla Reddy College of Engineering<br>and Technology</h3>
+        <p style="margin-top:8px;">Hyderabad, Telangana · 2019 – 2023</p>
+      </div>
+      <div class="edu-stats">
+        <div class="edu-stat">
+          <div class="stat-val grad-text">8.14</div>
+          <div class="stat-key">CGPA</div>
+        </div>
+        <div class="edu-stat">
+          <div class="stat-val" style="color:var(--navy);">4</div>
+          <div class="stat-key">Years</div>
+        </div>
+        <div class="edu-stat">
+          <div class="stat-val" style="color:var(--navy);">2023</div>
+          <div class="stat-key">Graduated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACHIEVEMENTS ==================== -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">By The Numbers</div>
+      <h2>Impact &amp; <span class="grad-text">Achievements</span></h2>
+    </div>
+    <div class="achievements-grid">
+      <div class="ach-card reveal">
+        <div class="ach-num" data-target="30">0</div>
+        <div class="ach-label">Enterprise Integrations Delivered</div>
+      </div>
+      <div class="ach-card reveal" style="transition-delay:0.05s">
+        <div class="ach-num" data-target="20">0</div>
+        <div class="ach-label">APIs Developed &amp; Maintained</div>
+      </div>
+      <div class="ach-card reveal" style="transition-delay:0.1s">
+        <div class="ach-num" data-target="2">0</div>
+        <div class="ach-label">AI Automation Projects</div>
+      </div>
+      <div class="ach-card reveal" style="transition-delay:0.15s">
+        <div class="ach-num" data-target="3">0</div>
+        <div class="ach-label">Certifications Earned</div>
+      </div>
+      <div class="ach-card reveal" style="transition-delay:0.2s">
+        <div class="ach-num" data-target="30">0</div>
+        <div class="ach-label">Cloud Deployments Supported</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-header reveal" style="margin-bottom:0">
+        <div class="eyebrow">Get In Touch</div>
+        <h2>Let's <span class="grad-text">Connect</span></h2>
+      </div>
+      <p class="contact-subtext reveal" style="transition-delay:0.1s">
+        Open to senior integration roles, consulting, and collaboration on AI-powered automation projects.
+      </p>
+      <div class="contact-cards reveal" style="transition-delay:0.15s">
+        <a href="eligetichandrateja45@gmail.com" class="contact-card">
+          <div class="cc-icon">✉️</div>
+          <h4>Email</h4>
+          <p>eligetichandrateja45@gmail.com</p>
+        </a>
+        <a href="https://www.linkedin.com/in/chandra-teja-eligeti" target="_blank" rel="noopener" class="contact-card">
+          <div class="cc-icon">💼</div>
+          <h4>LinkedIn</h4>
+          <p>chandra-teja-eligeti</p>
+        </a>   
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <p>Built by <strong>Chandra Teja Eligeti</strong> · TIBCO Integration Developer · Hyderabad, India</p>
+  </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ---- NAV SCROLL ---- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+/* ---- MOBILE MENU ---- */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+/* ---- SCROLL REVEAL ---- */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ---- ROTATING WORD ---- */
+const words = ['TIBCO BW6', 'BWCE', 'EMS', 'Kafka', 'Google Pub/Sub', 'IBM MQ', 'Gemini CLI', 'MCP', 'GCP', 'Java', 'Spring Boot'];
+let wordIdx = 0;
+const wordEl = document.getElementById('rotating-word');
+function rotateWord() {
+  wordEl.style.opacity = '0';
+  setTimeout(() => {
+    wordIdx = (wordIdx + 1) % words.length;
+    wordEl.textContent = words[wordIdx];
+    wordEl.style.opacity = '1';
+  }, 300);
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(rotateWord, 2200);
+}
+
+/* ---- HERO CANVAS PARTICLES ---- */
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  const COLORS = ['rgba(14,165,233,', 'rgba(124,58,237,'];
+  for (let i = 0; i < 38; i++) {
+    particles.push({
+      x: Math.random() * 1400, y: Math.random() * 900,
+      r: Math.random() * 2.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      c: COLORS[Math.floor(Math.random() * 2)],
+      a: Math.random() * 0.4 + 0.1
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.c + p.a + ')';
+      ctx.fill();
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---- COUNTER ANIMATION ---- */
+const achNums = document.querySelectorAll('.ach-num[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target + '+'; return; }
+    const dur = 1400, start = performance.now();
+    function tick(now) {
+      const prog = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - prog, 3);
+      el.textContent = Math.round(ease * target) + '+';
+      if (prog < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+achNums.forEach(el => counterObserver.observe(el));
+
+/* ---- PIPELINE WORKFLOW ---- */
+(function() {
+  const STEPS = [
+    { label: 'Run Slash\nCommand', desc: 'Developer triggers the review by running the /review slash command in the terminal or IDE.', tool: 'Gemini CLI' },
+    { label: 'Load\nChecklist', desc: 'The TOML-based review checklist is loaded, defining all the governance rules and patterns to check against.', tool: 'TOML Config' },
+    { label: 'Fetch from\nBitbucket', desc: 'The MCP server connects to Bitbucket and fetches the target TIBCO BW6/BWCE code files for the current PR.', tool: 'MCP → Bitbucket' },
+    { label: 'AI Performs\nReview', desc: 'Gemini AI analyses the fetched code against every item in the checklist, applying enterprise integration best practices.', tool: 'Gemini CLI · AI Engine' },
+    { label: 'Findings\nGenerated', desc: 'Structured findings are generated: severity classification, affected artifacts, and recommended fixes for each issue.', tool: 'Gemini CLI' },
+    { label: 'Report\nCreated', desc: 'A full review report is compiled in a structured format ready for delivery to the project tracking system.', tool: 'Report Generator' },
+    { label: 'Upload to\nJira', desc: 'The MCP server posts the completed report as a Jira ticket, linking it to the relevant PR and epic automatically.', tool: 'MCP → Jira' }
+  ];
+
+  const stepsEl = document.getElementById('pipeline-steps');
+  const ctrl = document.getElementById('pipeline-ctrl');
+  const playIcon = document.getElementById('play-icon');
+  const pauseIcon = document.getElementById('pause-icon');
+  const sdpTool = document.getElementById('sdp-tool');
+  const sdpDesc = document.getElementById('sdp-desc');
+  const pipelineWrap = document.getElementById('pipeline-wrap');
+
+  // Build DOM
+  STEPS.forEach((s, i) => {
+    const stepEl = document.createElement('div');
+    stepEl.className = 'pipeline-step';
+    stepEl.dataset.idx = i;
+    stepEl.innerHTML = `<div class="step-node">${i + 1}</div><div class="step-label">${s.label.replace('\n','<br>')}</div>`;
+    stepEl.addEventListener('click', () => setActive(i));
+    stepsEl.appendChild(stepEl);
+    if (i < STEPS.length - 1) {
+      const conn = document.createElement('div');
+      conn.className = 'pipeline-connector';
+      conn.innerHTML = '<div class="progress-fill"></div><div class="pipeline-packet" style="left:-9px"></div>';
+      stepsEl.appendChild(conn);
+    }
+  });
+
+  const stepEls = stepsEl.querySelectorAll('.pipeline-step');
+  const connectors = stepsEl.querySelectorAll('.pipeline-connector');
+
+  let currentStep = -1, playing = false, timer = null, isOnScreen = false;
+
+  function setActive(idx) {
+    currentStep = idx;
+    stepEls.forEach((el, i) => {
+      el.classList.remove('active', 'done');
+      if (i < idx) { el.classList.add('done'); el.querySelector('.step-node').textContent = '✓'; }
+      else if (i === idx) { el.classList.add('active'); el.querySelector('.step-node').textContent = i + 1; }
+      else { el.querySelector('.step-node').textContent = i + 1; }
+    });
+    connectors.forEach((c, i) => {
+      const fill = c.querySelector('.progress-fill');
+      const packet = c.querySelector('.pipeline-packet');
+      if (i < idx) { fill.style.width = '100%'; packet.style.left = 'calc(100% - 4px)'; }
+      else if (i === idx) { fill.style.width = '50%'; packet.style.left = 'calc(50% - 4px)'; }
+      else { fill.style.width = '0%'; packet.style.left = '-9px'; }
+    });
+    sdpTool.textContent = 'TOOL: ' + STEPS[idx].tool;
+    sdpDesc.textContent = STEPS[idx].desc;
+  }
+
+  function advance() {
+    if (currentStep >= STEPS.length - 1) { currentStep = -1; }
+    setActive((currentStep + 1) % STEPS.length);
+  }
+
+  function startPlaying() {
+    playing = true;
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = '';
+    timer = setInterval(advance, 1600);
+  }
+
+  function stopPlaying() {
+    playing = false;
+    playIcon.style.display = '';
+    pauseIcon.style.display = 'none';
+    clearInterval(timer);
+    timer = null;
+  }
+
+  ctrl.addEventListener('click', () => {
+    if (playing) stopPlaying(); else { if (isOnScreen) startPlaying(); }
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pipelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        isOnScreen = e.isIntersecting;
+        if (e.isIntersecting && !playing) startPlaying();
+        if (!e.isIntersecting && playing) stopPlaying();
+      });
+    }, { threshold: 0.3 });
+    pipelineObserver.observe(pipelineWrap);
+  }
+})();
+</script>
+</body>
+</html>
